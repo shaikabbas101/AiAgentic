@@ -66,15 +66,16 @@ embedding_model = OllamaEmbeddings(
 )
 
 qclient = QdrantClient(
-    url=os.environ["QDRANT_URL"],
-    api_key=os.environ["QDRANT_API_KEY"],
+    url="http://localhost:6333",
+    # url=os.environ["QDRANT_URL"],
+    # api_key=os.environ["QDRANT_API_KEY"],
     check_compatibility=False,
 )  # Qdrant local server URL
 
 vector_db = QdrantVectorStore(
     embedding=embedding_model,
     client=qclient,  # Use the Qdrant client for connection
-    collection_name="thesis_hf_cloud",  # Re-ingested collection name for 384 dimensions
+    collection_name="tatics_ollama_store",  # Re-ingested collection name for 384 dimensions
 )
 
 
@@ -101,7 +102,7 @@ def generate_answer(user_input: str) -> str:
     """
 
     response = chat(
-        model="llama3.1",
+        model="gemma4:12b",
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_input},

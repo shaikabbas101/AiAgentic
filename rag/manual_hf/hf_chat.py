@@ -23,9 +23,9 @@ embedding_model = HuggingFaceEmbeddings(
 )
 
 qclient = QdrantClient(
-    # url="http://localhost:6333",
-    url=os.environ["QDRANT_URL"],
-    api_key=os.environ["QDRANT_API_KEY"],
+    url="http://localhost:6333",
+    # url=os.environ["QDRANT_URL"],
+    # api_key=os.environ["QDRANT_API_KEY"],
     check_compatibility=False,
 )  # Qdrant local server URL
 

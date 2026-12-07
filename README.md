@@ -15,3 +15,9 @@ deactivate
 
 # Streamlit run cmd
 streamlit run .\mem0\st_mem.py
+
+# Start Qdrant
+docker compose -f rag/docker-compose.yml up -d
+
+# Stop Qdrant
+docker compose -f rag/docker-compose.yml down

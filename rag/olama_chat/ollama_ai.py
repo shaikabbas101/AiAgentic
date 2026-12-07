@@ -12,15 +12,16 @@ embedding_model = OllamaEmbeddings(
 )
 
 qclient = QdrantClient(
-    url=os.environ["QDRANT_URL"],
-    api_key=os.environ["QDRANT_API_KEY"],
+    # url=os.environ["QDRANT_URL"],
+    # api_key=os.environ["QDRANT_API_KEY"],
+    url="http://localhost:6333",
     check_compatibility=False,
 )  # Qdrant local server URL
 
 vector_db = QdrantVectorStore(
     embedding=embedding_model,
     client=qclient,  # Use the Qdrant client for connection
-    collection_name="thesis_hf_cloud",  # Re-ingested collection name for 384 dimensions
+    collection_name="tatics_ollama_store",  # Re-ingested collection name for 384 dimensions
 )
 
 
@@ -53,13 +54,11 @@ while True:
     print(f"🧔‍♂️: {user_input}\n")
     print("Agent thinking...\n")
     response = chat(
-        model="llama3.1",
+        model="gemma4:12b",
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_input},
         ],
-        # stream=True,
     )
     print(f"🤖: {response.message.content}")
-    # for chunk in response:
-    #     print(chunk["message"]["content"], end="", flush=True)
+   

@@ -29,11 +29,11 @@ embeddings = HuggingFaceEmbeddings(
 
 # VECTOR STORE
 vector_store = QdrantVectorStore.from_documents(
-    url=os.environ["QDRANT_URL"],  # for Qdrant URL cloud
-    api_key=os.environ["QDRANT_API_KEY"],  # For cloud Qdrant API key
+    # url=os.environ["QDRANT_URL"],  # for Qdrant URL cloud
+    # api_key=os.environ["QDRANT_API_KEY"],  # For cloud Qdrant API key
     documents=chunks,
     embedding=embeddings,
-    # url="http://localhost:6333",  # Qdrant local server URL
+    url="http://localhost:6333",  # Qdrant local server URL
     collection_name="thesis_hf_cloud",  # Name of the collection in Qdrant
 )
 
